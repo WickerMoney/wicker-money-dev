@@ -14,9 +14,10 @@ The core owns identity, money movement and the app shell. Everything that
 importers — is a plugin built against `@wickermoney/plugin-sdk`. A fresh
 install is useful on its own. Bundled plugins ship enabled, an owner can turn
 any of them off from Settings without losing its data, and they are built
-against the same SDK a third-party plugin would use. All seven of them (Insights,
-Spending Trends, Upcoming, Forecast, Debt payoff, Budgets and Import CSV) run in
-a sandboxed frame; today none runs in the app's own page. There is no install
+against the same SDK a third-party plugin would use. All of them (Insights,
+Spending Trends, Upcoming, Forecast, Debt payoff, Budgets and Import CSV, and from
+0.9.0, which is not released yet, Reports) run in a sandboxed frame; today none
+runs in the app's own page. There is no install
 flow for third-party plugins yet; an operator can add one by hand, as an
 experimental feature.
 
@@ -35,7 +36,9 @@ for what's shipped versus planned.
 - **[Features](/docs/features/recurring-items)** — recurring items and
   matching them to what landed, the "Until payday" widget, the balance
   forecast, monthly budgets with windows and account allowances, categories and
-  rules, transfers, CSV import, the dashboard, a debt payoff plan, turning
+  rules, transfers, CSV import, the dashboard, a debt payoff plan (with, from
+  0.9.0, lump sums, a page for each debt and a balance that follows your
+  payments), period reports and a shareable picture of one, turning
   plugins on and off, owners and members, erasing your data, and how the app
   tells you what an action did.
 - **[Contributing](/docs/contributing/dev-environment)** — set up a dev
