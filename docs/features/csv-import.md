@@ -150,15 +150,28 @@ it again unless the page says so:
   nothing is imported twice.
 - **You choose another file.** The first upload is cancelled and handed back to the
   server at once, so it doesn't count against your limit (below).
-- **You leave the page.** Going to another page of the app after choosing a file
-  and before importing it **does not hand the upload back**: the app removes the
-  frame before the page can say so. The server keeps the file until 15 minutes
-  after its last new piece. This is a known gap. While two uploads are waiting you can't start
-  a third: choosing a file shows "You already have 2 uploads waiting. Import or
-  wait for one to expire, then try again." Wait for the older one to expire.
+- **You leave the page.** *Changed in 0.9.0, which is not released yet.* The page
+  hands the file back to the server when it can: it listens for the app saying it is
+  about to take the frame down, and for the page being hidden. That message is
+  best effort, and a frame removed outright never receives it, so **leaving the
+  page can still leave the file on the server** until it expires, 15 minutes after
+  its last new piece. What frees the space is the rule below: starting another
+  upload replaces your oldest unfinished one. In 0.8.0 the file was always kept
+  until it expired and a third upload was refused with "You already have 2 uploads
+  waiting".
 
 The pieces wait in the memory of the API process, not in the database. See
 [Staged upload](../api/overview#staged-upload) for the routes.
+
+## While a request runs
+
+*Changed in 0.9.0, which is not released yet.* **Check for duplicates**, **Show *N*
+more**, **Import** and **Undo** no longer become unavailable while their request
+runs, which used to drop keyboard focus to the top of the page. They stay
+focusable and look disabled, a second press does nothing, and a screen reader says
+"Still working. Try again in a moment." **Import** is still really disabled when
+there is nothing to import, and so is **Check for duplicates** until an account is
+chosen.
 
 ## Duplicates
 
@@ -229,8 +242,10 @@ can be undone once.
   on the [configuration page](../self-hosting/configuration#pool-statement-timeouts-and-the-import-limit).
   An import runs under `DB_LONG_STATEMENT_TIMEOUT`, not the usual 30 seconds.
 - **Files waiting on the server.** *Added in 0.8.0.* Each person can have 2 files
-  on the server at once, waiting to be imported. A file is gone 15 minutes after
-  its last new piece, or as soon as its import succeeds. A file is sent in at
+  on the server at once, waiting to be imported. *Since 0.9.0, which is not
+  released yet,* starting a third replaces your oldest one instead of being refused
+  (it never touches anyone else's). A file is gone 15 minutes after its last new
+  piece, or as soon as its import succeeds. A file is sent in at
   most 64 pieces, and one API process holds at most 64,000,000 bytes of waiting
   files for everyone together; when it is full a new file is refused until
   space is freed by an import, a cancelled upload or an expiry. The limits are fixed in the code, not settings. See
