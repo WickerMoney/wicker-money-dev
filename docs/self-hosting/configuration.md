@@ -217,14 +217,24 @@ and the password-confirmed actions had limits.
   plugin frame document. Only paths under `/api/v1/` count.
 - **Over the limit** the API answers `429` with the code `rate_limited`, a
   message that says how many seconds to wait, and a `Retry-After` header in
-  seconds. The web app shows the message like any other failed request and
-  never signs anyone out for it. A refused request still counts, so retry after
-  `Retry-After`, not at once.
-- **The defaults are well above a person.** A scripted heavy session (sign in, a
-  full dashboard, filtering and paging the ledger, importing and re-importing
-  5,000 rows, one export) made 95 requests in 63 seconds, 87 in its busiest
-  minute. The web app makes no periodic requests, so an idle tab adds none.
-  That is one machine, one account and one pace.
+  seconds. A refused request still counts, so retry after `Retry-After`, not at
+  once. The web app shows the message like any other failed request and does
+  not sign anyone out. Measured on a development build of 0.9.0 (a server with
+  `API_RATE_LIMIT_MAX=40`, one seeded account in Chromium): once the minute's
+  allowance was used the page showed "Too many requests. Wait 45 seconds and try
+  again." and stayed signed in through 17 refused requests, and the next page
+  after the wait loaded normally. The one place a `429` does show the sign-in
+  form is opening or reloading the page: the app resumes your session with a
+  call that has its own limit (10 a minute per address, `AUTH_RATE_LIMIT_MAX`).
+  The 11th reload inside a minute got a `429` there and showed the sign-in form
+  without a message. The session itself was not ended, and a reload after the
+  wait resumed it without a password.
+- **The defaults are well above a person.** A scripted browser session on one
+  seeded account (sign in, a dashboard scrolled to the bottom, a reload,
+  Transactions with 16 searches and 12 clicks of Next, importing a 5,000-row file and the
+  same file again, one data export) made 105 requests in 70 seconds, 97 in its
+  busiest 60 seconds. An idle dashboard tab made no requests in 90 seconds. That
+  is one run on one machine, one account and one scripted pace, not a benchmark.
 - **Upgrade note: a script that calls the API in a loop may now get `429`s.**
   A sync, a poller or a bulk loader is the usual case. Raise
   `API_RATE_LIMIT_MAX` (and `API_RATE_LIMIT_IMPORT_MAX` and
