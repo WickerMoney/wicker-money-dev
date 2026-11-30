@@ -1,6 +1,6 @@
 ---
 sidebar_position: 10
-description: The Debt payoff plugin — list your loans and cards, pick snowball or avalanche, and see the date you'll be debt free and the interest it saves.
+description: The Debt payoff plugin — list your loans and cards, pick snowball, avalanche or your own order, and see the date you'll be debt free and the interest it saves.
 ---
 
 # Debt payoff
@@ -9,6 +9,11 @@ description: The Debt payoff plugin — list your loans and cards, pick snowball
 loans and credit cards you owe on, choose a strategy and an extra amount to pay
 each month, and the page shows the date the last one is cleared, the interest
 it will cost, and how much that beats paying only the minimums.
+
+Since 0.9.0 (not released yet) there is more around that plan, each on its own
+page: [lump sums and the what-if](./debt-payoff-lump-sums), [a page for each
+debt](./debt-page), and [a balance estimated from your payments](./debt-balance-estimate).
+[Custom order](#custom-order) is below.
 
 *Added in 0.6.0, as a bundled plugin (`wickermoney.debt-payoff`).* It
 shows up as **Debt payoff** in the main navigation and as a **Debt-free date**
@@ -43,30 +48,64 @@ You can edit a debt at any time, **archive** it (it stays, but leaves the list
 and the plan) or remove it for good. You can have up to 50 debts that aren't
 archived; archive the ones you've paid off to make room.
 
-**The balance is the one you type.** Wicker Money does not sum a debt's balance
-from your ledger. Linking an account ties the debt to a loan or card you track,
-so the page can offer "start from one of your accounts" and show which account a
-debt is, and it stops two active debts counting the same account twice. It
-doesn't keep the balance in step: when you pay a debt down, update the balance
-here to move the plan on. Only a loan or credit card account can be linked, and
-a debt can't be linked to an account another active debt already tracks.
+**The balance is the one you type, unless you say where the payments are.**
+Wicker Money does not sum a debt's balance from your ledger. Linking an account
+ties the debt to a loan or card you track, so the page can offer "start from one
+of your accounts" and show which account a debt is, and it stops two active
+debts counting the same account twice. It doesn't keep the balance in step: when
+you pay a debt down, update the balance here to move the plan on. Only a loan or
+credit card account can be linked, and a debt can't be linked to an account
+another active debt already tracks.
 
-## Snowball or avalanche
+*Since 0.9.0 (not released yet),* a debt can instead name a category or a
+recurring bill its payments are recorded in, and its balance becomes an
+estimate that follows those payments. See [Balance from
+payments](./debt-balance-estimate). A debt that names none works as described
+here.
+
+## Snowball, avalanche or your own order
 
 | Strategy | Aims extra money at | Why you'd pick it |
 |---|---|---|
 | **Avalanche** (the default) | The highest interest rate first | Costs the least interest |
 | **Snowball** | The smallest balance first | Clears whole debts sooner, which some people find easier to stick with |
+| **Custom order** (since 0.9.0, not released yet) | The debts in the order you set | You know something the rules don't, such as a debt you want gone first for its own sake |
 
 Ties go the way that costs you nothing: a snowball tie goes to the higher rate,
 an avalanche tie to the smaller balance, and any tie after that keeps the order
 of your list. The order is worked out once, from today's balances and rates, and
-the page shows it ("payoff order") so you can read off who is next.
+the page shows it ("payoff order") so you can read off who is next. Under Custom
+order the order is the one you set.
 
 **Extra for all debts (follows the strategy)** is what you'll pay on top of the
 minimums, aimed at one debt at a time by the strategy. Your strategy and this
 extra are saved, and the dashboard widget uses the same ones, so the two always
 agree. To pay extra toward one particular debt, set it on that debt.
+
+## Custom order
+
+*Added in 0.9.0, which is not released yet.* Choose **Custom order** under
+**Payoff plan** and a list headed **Your payoff order** appears, with **Move up**
+and **Move down** on every debt. There is no dragging: the buttons work from a
+keyboard and a screen reader says the debt's new position, and focus stays on the
+button you pressed.
+
+- **What it does.** The shared extra money goes to the first debt on the list
+  until it is paid off, then to the next. A debt that is paid off, or left out of
+  the plan, is skipped. Minimums, a debt's own extra amount and a lump sum aimed at
+  one debt work as they do under the other strategies. A lump sum you don't aim
+  goes to the debt the order would pay next (see [lump
+  sums](./debt-payoff-lump-sums)).
+- **The order is saved,** and it is the order **Your debts** is listed in. A new
+  debt goes to the end of the list. Switching to snowball or avalanche leaves the
+  saved order alone and the plan stops using it, except to break a tie (above) and
+  to decide which of two debts counts a payment that matches both (see
+  [Balance from payments](./debt-balance-estimate#when-two-debts-match-a-payment)).
+- **It is in your [data export](./erasing-data#export-first)** as each debt's
+  `sort_order`.
+- **What it can't do.** It does not suggest an order, and it does not check that
+  the order is a good one: it only follows it. It does not change how a debt's own
+  extra amount behaves. There is no drag and drop.
 
 ## Leaving a debt out of the plan
 
@@ -192,15 +231,19 @@ convention, and re-enter your balances now and then.
 
 ## Your data
 
-- Debts and your plan settings are stored in the plugin's own tables, under
-  [row-level security](../contributing/architecture) like the rest of the data,
-  so each account sees only its own debts.
-- The plugin can **read your accounts** (to offer the loan and card list and to
-  check a link) and nothing else of the app's data. It never reads another
-  plugin's tables.
-- Your debts, archived ones included, and your saved plan settings are in the
-  [data export](./erasing-data#export-first), and
-  [erasing your data](./erasing-data) empties them.
+- Debts, lump sums and your plan settings are stored in the plugin's own tables,
+  under [row-level security](../contributing/architecture) like the rest of the
+  data, so each account sees only its own debts.
+- Until 0.8.0 the plugin could **read your accounts** (to offer the loan and card
+  list and to check a link) and nothing else of the app's data. *Since 0.9.0 (not
+  released yet)* it also reads your transactions, their splits, your categories
+  and your recurring items (and their occurrences), read-only, so a debt can
+  follow its payments (see [Balance from payments](./debt-balance-estimate)). It
+  still cannot read your category rules, users or sessions or another plugin's
+  tables, and it writes no table outside its own.
+- Your debts, archived ones included, your lump sums and your saved plan settings
+  are in the [data export](./erasing-data#export-first), and [erasing your
+  data](./erasing-data) empties them. There is no way to import them back yet.
 - Deleting an account **with its history** keeps the debt and removes only its
   link. A plain delete is refused while a debt is linked to the account, and the
   account's usage summary counts it ("1 debt").
