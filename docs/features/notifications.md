@@ -18,10 +18,12 @@ page: "Deleted 'Coffee' (-$4.50)." rather than a line that fades or a bare
   **Close** button, or with **Escape** while it has focus, or until the next
   action of the same kind replaces it. Close one and focus goes back to where it
   was.
-- **There is no Undo.** A notification reports a result; it doesn't offer to take
-  it back. (Where an undo exists it is a button on the page itself, such as
-  **Undo** beside a dismissed suggestion on Recurring, or **Undo** on a past
-  CSV import.)
+- **Most notifications have no Undo.** A notification reports a result; it
+  doesn't offer to take it back. (Where an undo exists it is a button on the page
+  itself, such as **Undo** beside a dismissed suggestion on Recurring, or **Undo**
+  on a past CSV import.) One exception is coming in 0.9.0, not released yet:
+  deleting a transaction or a transfer shows a notification with an **Undo**
+  button. See [Undo for a deleted transaction](./transaction-undo).
 - **A repeat replaces the last one.** Deleting two transactions in a row leaves
   one notification, the second, and it is announced again.
 - **It sits at the top of the page content.** It pushes the page down rather than
