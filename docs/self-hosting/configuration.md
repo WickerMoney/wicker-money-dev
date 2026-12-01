@@ -32,6 +32,7 @@ without them.
 | `IMPORT_MAX_ROWS` | `100000` | *0.6.0 and later.* The most data rows one CSV import may contain, 1 to 1000000. |
 | `IMPORT_MAX_CONCURRENT` | half of `DB_POOL_MAX` | *0.7.0 and later.* CSV imports one API process commits at once, 1 to 1000; the others wait their turn. Blank or unset means half the pool, at least 1. |
 | `IMPORT_QUEUE_WAIT_SECONDS` | `30` | *0.7.0 and later.* The longest, in **seconds** (0 to 600), an import waits for its turn before it is refused with `503 import_busy`. |
+| `UNDO_TTL_SECONDS` | `600` | *0.9.0 (not released yet).* How long a deleted transaction can be undone, in **seconds**: 30 to 3600, or `0` to turn Undo off. See [Undo for a deleted transaction](#undo-for-a-deleted-transaction). |
 
 ## Pool, statement timeouts and the import limit
 
@@ -168,6 +169,18 @@ because transactions span statements), other PgBouncer versions, other
 poolers, any production load. Run **migrations** against PostgreSQL directly,
 not through a pooler: point `DATABASE_OWNER_URL` at the database itself.
 
+
+## Undo for a deleted transaction
+
+*0.9.0, not released yet.*
+
+| Variable | Default | Range | What it does |
+|---|---|---|---|
+| `UNDO_TTL_SECONDS` | `600` | 30 to 3600, or `0` | How long Wicker Money keeps a saved copy of a deleted transaction (or both sides of a transfer) so **Undo** can put it back. `0` turns Undo off and keeps no copy. Any other value fails the configuration check. Changing it affects deletes from then on; a copy already kept expires at the time it was given. |
+
+The copies live in `core.transaction_undo_snapshots` (migration 039). They are
+removed after the time above and by **Erase my data**; the data export does not
+include them, and a database backup holds them until the backup is deleted. See [Undo for a deleted transaction](../features/transaction-undo).
 ## Logging
 
 | Variable | Default | Notes |
