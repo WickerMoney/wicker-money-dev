@@ -10,7 +10,7 @@ loans and credit cards you owe on, choose a strategy and an extra amount to pay
 each month, and the page shows the date the last one is cleared, the interest
 it will cost, and how much that beats paying only the minimums.
 
-Since 0.9.0 (not released yet) there is more around that plan, each on its own
+Since 0.9.0 there is more around that plan, each on its own
 page: [lump sums and the what-if](./debt-payoff-lump-sums), [a page for each
 debt](./debt-page), and [a balance estimated from your payments](./debt-balance-estimate).
 [Custom order](#custom-order) is below.
@@ -57,7 +57,7 @@ you pay a debt down, update the balance here to move the plan on. Only a loan or
 credit card account can be linked, and a debt can't be linked to an account
 another active debt already tracks.
 
-*Since 0.9.0 (not released yet),* a debt can instead name a category or a
+*Since 0.9.0,* a debt can instead name a category or a
 recurring bill its payments are recorded in, and its balance becomes an
 estimate that follows those payments. See [Balance from
 payments](./debt-balance-estimate). A debt that names none works as described
@@ -69,7 +69,7 @@ here.
 |---|---|---|
 | **Avalanche** (the default) | The highest interest rate first | Costs the least interest |
 | **Snowball** | The smallest balance first | Clears whole debts sooner, which some people find easier to stick with |
-| **Custom order** (since 0.9.0, not released yet) | The debts in the order you set | You know something the rules don't, such as a debt you want gone first for its own sake |
+| **Custom order** (since 0.9.0) | The debts in the order you set | You know something the rules don't, such as a debt you want gone first for its own sake |
 
 Ties go the way that costs you nothing: a snowball tie goes to the higher rate,
 an avalanche tie to the smaller balance, and any tie after that keeps the order
@@ -84,7 +84,7 @@ agree. To pay extra toward one particular debt, set it on that debt.
 
 ## Custom order
 
-*Added in 0.9.0, which is not released yet.* Choose **Custom order** under
+*Added in 0.9.0.* Choose **Custom order** under
 **Payoff plan** and a list headed **Your payoff order** appears, with **Move up**
 and **Move down** on every debt. There is no dragging: the buttons work from a
 keyboard and a screen reader says the debt's new position, and focus stays on the
@@ -235,8 +235,7 @@ convention, and re-enter your balances now and then.
   under [row-level security](../contributing/architecture) like the rest of the
   data, so each account sees only its own debts.
 - Until 0.8.0 the plugin could **read your accounts** (to offer the loan and card
-  list and to check a link) and nothing else of the app's data. *Since 0.9.0 (not
-  released yet)* it also reads your transactions, their splits, your categories
+  list and to check a link) and nothing else of the app's data. *Since 0.9.0* it also reads your transactions, their splits, your categories
   and your recurring items (and their occurrences), read-only, so a debt can
   follow its payments (see [Balance from payments](./debt-balance-estimate)). It
   still cannot read your category rules, users or sessions or another plugin's

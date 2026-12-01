@@ -5,11 +5,6 @@ description: Undo for a deleted transaction or transfer, how long the saved copy
 
 # Undo for a deleted transaction
 
-:::note[Not released yet]
-This describes 0.9.0, which is not tagged. It is taken from the project's
-changelog and code, not from a release.
-:::
-
 When you delete a transaction, or a transfer (which removes both sides), the
 notification that says what was deleted has an **Undo** button. **Undo** puts the
 transaction back as it was, including:
@@ -49,6 +44,6 @@ it answers `200` with `{ "undo": null | { "id", "expiresAt", "kind" } }`, and
 `POST /api/v1/transaction-undos/:id/restore` puts the transaction back. Migration
 039 adds the table that holds the copies.
 
-*Added in 0.9.0 (not released yet).* Not verified here: how long the notification
+*Added in 0.9.0.* Not verified here: how long the notification
 with the **Undo** button stays on screen. The saved copy is kept for the time
 above whatever the notification does.

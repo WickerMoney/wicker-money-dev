@@ -10,7 +10,7 @@ time you choose. It shows what came in, what went out, what was left over and wh
 you saved, each against the period before, then the merchants you spent most at,
 your biggest single purchases, and how many months your emergency fund would last.
 
-*Added in 0.9.0, which is not released yet,* as a bundled plugin
+*Added in 0.9.0,* as a bundled plugin
 (`wickermoney.reports`). It shows up as **Reports** in the main navigation. Like
 every plugin, an owner can turn it off from [Settings → Plugins](./plugins); what
 you set up in it is kept while it's off. It runs in a sandboxed frame, as the other

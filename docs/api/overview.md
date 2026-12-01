@@ -168,7 +168,7 @@ change what a UI plugin running in the app's page can reach; see
 
 ## Undoing a delete
 
-*0.9.0, not released yet.* See
+*0.9.0.* See
 [Undo for a deleted transaction](../features/transaction-undo).
 
 `DELETE /api/v1/transactions/:id` still answers `204` with no body. With
@@ -420,9 +420,9 @@ account that isn't one of the person's own loan or credit card accounts),
 `too_many_debts` (at most 50 debts that aren't archived). Each debt is the
 person's own: the table is under row-level security.
 
-### Added in 0.9.0 (not released yet)
+### Added in 0.9.0
 
-*Debt payoff, 0.9.0, not released yet.* Further routes under the same prefix. See
+*Debt payoff, 0.9.0.* Further routes under the same prefix. See
 [Lump sums](../features/debt-payoff-lump-sums), [a page for each debt](../features/debt-page)
 and [balance from payments](../features/debt-balance-estimate).
 
@@ -448,7 +448,7 @@ without `paymentSource` is refused. `GET /plan` carries `lumpSums` and
 
 ## Reports
 
-*Added in 0.9.0, not released yet.* The Reports plugin's routes, under
+*Added in 0.9.0.* The Reports plugin's routes, under
 `/api/v1/p/wickermoney.reports`. See [Reports](../features/reports) and
 [Share view](../features/reports-share). Every read takes `preset` (default
 `last-month`), `from` and `to` (custom only) and `tz`.

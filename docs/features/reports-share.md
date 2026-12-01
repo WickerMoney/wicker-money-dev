@@ -10,7 +10,7 @@ picture sized for TikTok and similar (1080 by 1920 pixels) and saves it as a PNG
 It starts with **no dollar amounts, no merchant names and no account names**: only
 percentages and a ranking. You choose what to add.
 
-*Added in 0.9.0, which is not released yet.* It is the fifth view of Reports, not a
+*Added in 0.9.0.* It is the fifth view of Reports, not a
 separate page.
 
 ## What the card shows

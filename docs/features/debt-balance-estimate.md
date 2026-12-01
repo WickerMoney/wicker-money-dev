@@ -10,7 +10,7 @@ typed, and it stays that way until you type another. You can instead tell a debt
 where its payments are recorded, and its balance becomes an **estimate**: the
 balance you set, plus the interest since, less the payments made since.
 
-*Added in 0.9.0, which is not released yet.* A debt you don't change works
+*Added in 0.9.0.* A debt you don't change works
 exactly as before.
 
 ## Setting it up
