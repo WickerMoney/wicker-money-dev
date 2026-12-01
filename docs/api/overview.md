@@ -97,7 +97,7 @@ reference above will cover:
 |---|---|
 | `auth` | Register, login, logout, refresh, change password, current user (read, and set its time zone) |
 | `accounts` | Accounts, balances, buffer and *safe to spend*, initial balance, usage, archive, and deleting an account with its history or moving that history (transactions and recurring items) to another account |
-| `transactions` | Transactions, splits, transfers (with an optional `externalId` for duplicate-safe imports) |
+| `transactions` | Transactions, splits, transfers (with an optional `externalId` for duplicate-safe imports), and from 0.9.0 undoing a delete (see [Undoing a delete](#undoing-a-delete)) |
 | `categories` | Categories, category rules, rule preview |
 | `recurring` | Recurring items, their occurrences, and matching transactions to them (`/api/v1/recurring-items`) |
 | `onboarding` | First-run / starter setup |
@@ -106,10 +106,10 @@ reference above will cover:
 | `plugins` | Plugin registry: the plugins the app loads, and the owner-only list and on/off switch |
 | `core` | Read-only data routes for plugins (`/api/v1/core/...`), each behind a manifest grant |
 
-Bundled plugins with a server half (budgets, import-csv, debt-payoff) register their own
+Bundled plugins with a server half (budgets, import-csv, debt-payoff and, from 0.9.0, reports) register their own
 routes under `/api/v1/p/<pluginId>/`, using the plugin-host mechanism
 described in [Architecture](../contributing/architecture). They aren't core
-API surface; [Budgets](#budgets), [Debt payoff](#debt-payoff) and
+API surface; [Budgets](#budgets), [Debt payoff](#debt-payoff), [Reports](#reports) and
 [Import CSV](#import-csv) below list the routes that come up most.
 While a plugin is turned off, its routes answer `404 plugin_disabled`. The
 other bundled plugins (insights, spending-trends, upcoming, forecast) have no
@@ -165,6 +165,19 @@ when the user is an owner. A route nobody classified is denied.
 **Nothing in the web app mints or sends a plugin token yet**, so this does not
 change what a UI plugin running in the app's page can reach; see
 [How much a plugin is trusted](../features/plugins#how-much-a-plugin-is-trusted).
+
+## Undoing a delete
+
+*0.9.0, not released yet.* See
+[Undo for a deleted transaction](../features/transaction-undo).
+
+`DELETE /api/v1/transactions/:id` still answers `204` with no body. With
+`?undo=1` it answers `200` with `{ "undo": null | { "id", "expiresAt", "kind" } }`:
+`undo` is `null` when Undo is off (`UNDO_TTL_SECONDS=0`) and otherwise names the
+saved copy. `POST /api/v1/transaction-undos/:id/restore` puts the transaction back
+(a transfer with both legs) unless an account or category it uses has been deleted
+since, or the copy has expired. A plugin token cannot restore. With Undo off the
+restore route answers `404`.
 
 ## Users and roles
 
@@ -406,6 +419,53 @@ account that isn't one of the person's own loan or credit card accounts),
 `account_already_linked` (another active debt already tracks that account) or
 `too_many_debts` (at most 50 debts that aren't archived). Each debt is the
 person's own: the table is under row-level security.
+
+### Added in 0.9.0 (not released yet)
+
+*Debt payoff, 0.9.0, not released yet.* Further routes under the same prefix. See
+[Lump sums](../features/debt-payoff-lump-sums), [a page for each debt](../features/debt-page)
+and [balance from payments](../features/debt-balance-estimate).
+
+| Method and path | What it does |
+|---|---|
+| `PUT /debts/order` | Set the whole order of the person's debts in one request (Custom order). `custom` is accepted as a strategy |
+| `GET /lump-sums`, `POST /lump-sums` | List and add one-off payments (a date, an amount, an optional note, optionally parts aimed at particular debts) |
+| `PUT /lump-sums/:id`, `DELETE /lump-sums/:id` | Change or remove one |
+| `POST /plan/what-if` | The debt-free date and interest a lump sum would save against the current plan. Saves nothing |
+| `POST /plan/put-here` | The same answer for extra money put on one debt, every month or once. Read only, saves nothing |
+| `GET /payment-sources` | The picker's list: categories and recurring bills a debt's payments can be read from |
+
+Debts also gain `balanceAsOf`, `paymentSource` (`none`, `category` or
+`recurring_item`), `paymentCategoryId`, `paymentMerchantContains`,
+`paymentRecurringItemId` and an `estimate` object (`estimatedBalance`,
+`balanceAsOf`, `interestAccrued`, `paymentsTotal`, `paymentsCount` and `warnings`;
+the counted payments come only on `GET /debts/:id`). Money is a string.
+`PUT /debts/:id` with `balance` is Reconcile: it sets the balance as of today.
+`paymentSource` replaces the whole source, and a body that sends source fields
+without `paymentSource` is refused. `GET /plan` carries `lumpSums` and
+`estimatedBalances` only when there are some. `GET /debts`, `GET /debts/:id`,
+`PUT /debts/order` and the plan routes take `tz`.
+
+## Reports
+
+*Added in 0.9.0, not released yet.* The Reports plugin's routes, under
+`/api/v1/p/wickermoney.reports`. See [Reports](../features/reports) and
+[Share view](../features/reports-share). Every read takes `preset` (default
+`last-month`), `from` and `to` (custom only) and `tz`.
+
+| Method and path | What it does |
+|---|---|
+| `GET /summary` | The period, the period before it, the comparison, categories, saved, sinking funds, shortfall and runway |
+| `GET /merchants` | Merchant groups (the largest 100), the total, how many distinct spellings and suggested merges |
+| `GET /largest-purchases` | The biggest single purchases: `limit` (default 10, at most 50) and `excludeRecurring` |
+| `GET /roles` | Every account and expense category with its role in effect |
+| `PUT /account-roles/:id` | `{ role: 'savings' \| 'emergency_fund' \| 'sinking_fund' \| 'default' }` |
+| `PUT /category-roles/:id` | `{ role: 'spending' \| 'debt_payment' }` |
+| `GET /aliases`, `POST /aliases`, `DELETE /aliases/:id` | `{ pattern, matchType: 'exact' \| 'contains', canonical }` |
+
+Another person's account, category or alias is a `404`, the same as one that does
+not exist. The plugin reads transactions, splits, categories, accounts and
+recurring items through its manifest grants and writes only its own tables.
 
 ## Import CSV
 
