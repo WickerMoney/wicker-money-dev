@@ -32,6 +32,7 @@ without them.
 | `IMPORT_MAX_ROWS` | `100000` | *0.6.0 and later.* The most data rows one CSV import may contain, 1 to 1000000. |
 | `IMPORT_MAX_CONCURRENT` | half of `DB_POOL_MAX` | *0.7.0 and later.* CSV imports one API process commits at once, 1 to 1000; the others wait their turn. Blank or unset means half the pool, at least 1. |
 | `IMPORT_QUEUE_WAIT_SECONDS` | `30` | *0.7.0 and later.* The longest, in **seconds** (0 to 600), an import waits for its turn before it is refused with `503 import_busy`. |
+| `UNDO_TTL_SECONDS` | `600` | *0.9.0 (not released yet).* How long a deleted transaction can be undone, in **seconds**: 30 to 3600, or `0` to turn Undo off. See [Undo for a deleted transaction](#undo-for-a-deleted-transaction). |
 
 ## Pool, statement timeouts and the import limit
 
@@ -168,6 +169,18 @@ because transactions span statements), other PgBouncer versions, other
 poolers, any production load. Run **migrations** against PostgreSQL directly,
 not through a pooler: point `DATABASE_OWNER_URL` at the database itself.
 
+
+## Undo for a deleted transaction
+
+*0.9.0, not released yet.*
+
+| Variable | Default | Range | What it does |
+|---|---|---|---|
+| `UNDO_TTL_SECONDS` | `600` | 30 to 3600, or `0` | How long Wicker Money keeps a saved copy of a deleted transaction (or both sides of a transfer) so **Undo** can put it back. `0` turns Undo off and keeps no copy. Any other value fails the configuration check. Changing it affects deletes from then on; a copy already kept expires at the time it was given. |
+
+The copies live in `core.transaction_undo_snapshots` (migration 039). They are
+removed after the time above and by **Erase my data**; the data export does not
+include them, and a database backup holds them until the backup is deleted. See [Undo for a deleted transaction](../features/transaction-undo).
 ## Logging
 
 | Variable | Default | Notes |
@@ -217,14 +230,24 @@ and the password-confirmed actions had limits.
   plugin frame document. Only paths under `/api/v1/` count.
 - **Over the limit** the API answers `429` with the code `rate_limited`, a
   message that says how many seconds to wait, and a `Retry-After` header in
-  seconds. The web app shows the message like any other failed request and
-  never signs anyone out for it. A refused request still counts, so retry after
-  `Retry-After`, not at once.
-- **The defaults are well above a person.** A scripted heavy session (sign in, a
-  full dashboard, filtering and paging the ledger, importing and re-importing
-  5,000 rows, one export) made 95 requests in 63 seconds, 87 in its busiest
-  minute. The web app makes no periodic requests, so an idle tab adds none.
-  That is one machine, one account and one pace.
+  seconds. A refused request still counts, so retry after `Retry-After`, not at
+  once. The web app shows the message like any other failed request and does
+  not sign anyone out. Measured on a development build of 0.9.0 (a server with
+  `API_RATE_LIMIT_MAX=40`, one seeded account in Chromium): once the minute's
+  allowance was used the page showed "Too many requests. Wait 45 seconds and try
+  again." and stayed signed in through 17 refused requests, and the next page
+  after the wait loaded normally. The one place a `429` does show the sign-in
+  form is opening or reloading the page: the app resumes your session with a
+  call that has its own limit (10 a minute per address, `AUTH_RATE_LIMIT_MAX`).
+  The 11th reload inside a minute got a `429` there and showed the sign-in form
+  without a message. The session itself was not ended, and a reload after the
+  wait resumed it without a password.
+- **The defaults are well above a person.** A scripted browser session on one
+  seeded account (sign in, a dashboard scrolled to the bottom, a reload,
+  Transactions with 16 searches and 12 clicks of Next, importing a 5,000-row file and the
+  same file again, one data export) made 105 requests in 70 seconds, 97 in its
+  busiest 60 seconds. An idle dashboard tab made no requests in 90 seconds. That
+  is one run on one machine, one account and one scripted pace, not a benchmark.
 - **Upgrade note: a script that calls the API in a loop may now get `429`s.**
   A sync, a poller or a bulk loader is the usual case. Raise
   `API_RATE_LIMIT_MAX` (and `API_RATE_LIMIT_IMPORT_MAX` and

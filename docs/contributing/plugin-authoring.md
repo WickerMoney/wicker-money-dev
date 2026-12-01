@@ -189,6 +189,35 @@ addMonths('2026-03-31', -1)  // '2026-02-28'
   to March 2. If you wrote your own helper with that rollover, check what you
   pass to the SDK's.
 
+## Themes, notifications and saving a file
+
+:::note[Not released yet]
+These are in 0.9.0, which is not tagged. The plugin SDK's README is the
+reference; this page only says what exists.
+:::
+
+- **Themes (`contributes.themes`).** A manifest may declare colour themes, each
+  with an `id`, a `label`, a `mode` and `tokens`. Only a fixed set of `--wm-`
+  colour and length tokens is accepted, with plain values: no `url()`, `calc()`,
+  named colours, `;` or braces. At most 8 themes, 16 KiB together. The app
+  validates them again before listing them in the theme switcher, and flags one
+  that fails a minimum contrast rule as "Low contrast". There is no bundled theme
+  plugin yet.
+- **Notifications (`ctx.notify`).** With `permissions: ['notify']` in the manifest
+  a plugin can show a short text toast: `ctx.notify?.(level, message)`. It is
+  fire and forget (no callback, no link, no markup), limited to 3 per 10 seconds
+  and 2 visible per plugin. An owner is told which plugins ask for it when
+  switching one on.
+- **Saving a file (`download`).** A plugin that ships with the app (never one you
+  add) can send `host.download({ filename, mime, data })` from a click or key
+  press. The host checks the bytes (txt, csv, json, png, jpg or pdf, at most
+  5 MiB), picks a safe name, allows one file per 5 seconds and shows "Saved
+  *name* from *plugin*". The frame's sandbox and policy are unchanged. Reports'
+  Share view uses it.
+- **Closing.** The host may send a best-effort `closing` message when a frame is
+  about to go; Import CSV uses it to abort an unfinished upload. It can't be
+  relied on to arrive.
+
 ## Validating a manifest
 
 `parseManifest` checks an untrusted manifest against the SDK's schema. It is

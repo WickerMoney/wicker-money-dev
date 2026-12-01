@@ -48,6 +48,58 @@ owner role.
 
 ## Version notes
 
+### 0.8.0 → 0.9.0 \{#from-0-8-0}
+
+:::note[Not released yet]
+This is what the changelog says 0.9.0 will contain. It is not tagged, so
+nothing here has been through a release soak, and it can change.
+:::
+
+- **Six migrations, 036 to 041. Back up your database first**
+  (`pg_dump -Fc`), and run the migrations as the owner, as for any release. Each
+  has a `down`.
+  - **036** allows the new Custom order strategy in Debt payoff. Going back
+    moves anyone on Custom order to avalanche.
+  - **037** adds the Debt payoff lump sum tables.
+  - **038** drops an index on transaction merchants that the app could never use
+    (it runs under row-level security). Search results are unchanged; it frees
+    about 46 MB per million transactions. `down` rebuilds it.
+  - **039** adds the saved copies that Undo uses.
+  - **040** adds the Reports plugin's tables (account and category roles and
+    merchant aliases).
+  - **041** adds five columns to Debt payoff's debts, for the payment source and
+    balance date.
+- **Two bundled plugins read more of your data.** Debt payoff now reads
+  transactions, splits, categories and recurring items (read only) so it can
+  estimate a balance from your payments. Reports, a new bundled plugin, reads
+  transactions, splits, categories, accounts and recurring items (read only),
+  the widest read access of a bundled plugin. Neither can write to the core
+  tables. See [How much a plugin is trusted](../features/plugins#how-much-a-plugin-is-trusted).
+- **New setting: `UNDO_TTL_SECONDS`** (default 600, 30 to 3600, `0` turns Undo
+  off). See [Configuration](./configuration#undo-for-a-deleted-transaction).
+- **Undo for a deleted transaction.** See
+  [Undo for a deleted transaction](../features/transaction-undo).
+- **Debt payoff:** Custom order, lump sums with a what-if, a page for each debt
+  and a balance estimated from payments. Plans with none of it set are what they
+  were. See [Debt payoff](../features/debt-payoff).
+- **Reports:** a new bundled plugin, with a Share view that saves a picture with
+  no dollar amounts by default. See [Reports](../features/reports).
+- **Rate limit:** the documented limits are now measured, not estimated. See
+  [API rate limit](./configuration#api-rate-limit).
+- **For API clients:** additive. New routes for Debt payoff (lump sums, the
+  what-if, put-here, custom order, payment sources), Reports, and
+  `POST /api/v1/transaction-undos/:id/restore`; `DELETE /transactions/:id` takes
+  `?undo=1`. The data export gains Debt payoff `lumpSums`, `sort_order` and the
+  new debt columns, and Reports' three tables.
+- **For plugin authors:** additive. A manifest may declare `contributes.themes`;
+  a plugin can ask the host to save a file with `download` (bundled plugins
+  only); `ctx.notify` works with the `notify` permission; and a frame can send a
+  `closing` message. See
+  [Themes, notifications and saving a file](../contributing/plugin-authoring#themes-notifications-and-saving-a-file).
+- **Import CSV:** starting a new upload replaces your oldest unfinished one
+  instead of refusing, and a Budgets window that overlaps another now answers
+  `409` instead of `500`.
+
 ### 0.7.0 → 0.8.0 \{#from-0-7-0}
 
 - **No migrations.** Upgrading is a pull and a restart, and going back to 0.7.0
