@@ -10,7 +10,7 @@ sale. You record it on the [Debt payoff](./debt-payoff) page with a date and an
 amount, and the plan pays it on that date. The **What if?** form tries one out
 first and shows what it would change without saving anything.
 
-*Added in 0.9.0, which is not released yet.*
+*Added in 0.9.0.*
 
 ## Recording a lump sum
 

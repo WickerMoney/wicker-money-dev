@@ -10,7 +10,7 @@ to open its own page. It answers the questions about one debt that the list can'
 where it stands in the plan, when it will be paid off, which lump sums touch it,
 and what it would change to put more money on it.
 
-*Added in 0.9.0, which is not released yet.* It is a second page of the Debt
+*Added in 0.9.0.* It is a second page of the Debt
 payoff plugin, so it is not in the sidebar: you reach it from the list, and
 **Back to Debt payoff** takes you back.
 

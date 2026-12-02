@@ -150,7 +150,7 @@ it again unless the page says so:
   nothing is imported twice.
 - **You choose another file.** The first upload is cancelled and handed back to the
   server at once, so it doesn't count against your limit (below).
-- **You leave the page.** *Changed in 0.9.0, which is not released yet.* The page
+- **You leave the page.** *Changed in 0.9.0.* The page
   hands the file back to the server when it can: it listens for the app saying it is
   about to take the frame down, and for the page being hidden. That message is
   best effort, and a frame removed outright never receives it, so **leaving the
@@ -165,7 +165,7 @@ The pieces wait in the memory of the API process, not in the database. See
 
 ## While a request runs
 
-*Changed in 0.9.0, which is not released yet.* **Check for duplicates**, **Show *N*
+*Changed in 0.9.0.* **Check for duplicates**, **Show *N*
 more**, **Import** and **Undo** no longer become unavailable while their request
 runs, which used to drop keyboard focus to the top of the page. They stay
 focusable and look disabled, a second press does nothing, and a screen reader says
@@ -242,8 +242,7 @@ can be undone once.
   on the [configuration page](../self-hosting/configuration#pool-statement-timeouts-and-the-import-limit).
   An import runs under `DB_LONG_STATEMENT_TIMEOUT`, not the usual 30 seconds.
 - **Files waiting on the server.** *Added in 0.8.0.* Each person can have 2 files
-  on the server at once, waiting to be imported. *Since 0.9.0, which is not
-  released yet,* starting a third replaces your oldest one instead of being refused
+  on the server at once, waiting to be imported. *Since 0.9.0,* starting a third replaces your oldest one instead of being refused
   (it never touches anyone else's). A file is gone 15 minutes after its last new
   piece, or as soon as its import succeeds. A file is sent in at
   most 64 pieces, and one API process holds at most 64,000,000 bytes of waiting

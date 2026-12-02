@@ -32,7 +32,7 @@ without them.
 | `IMPORT_MAX_ROWS` | `100000` | *0.6.0 and later.* The most data rows one CSV import may contain, 1 to 1000000. |
 | `IMPORT_MAX_CONCURRENT` | half of `DB_POOL_MAX` | *0.7.0 and later.* CSV imports one API process commits at once, 1 to 1000; the others wait their turn. Blank or unset means half the pool, at least 1. |
 | `IMPORT_QUEUE_WAIT_SECONDS` | `30` | *0.7.0 and later.* The longest, in **seconds** (0 to 600), an import waits for its turn before it is refused with `503 import_busy`. |
-| `UNDO_TTL_SECONDS` | `600` | *0.9.0 (not released yet).* How long a deleted transaction can be undone, in **seconds**: 30 to 3600, or `0` to turn Undo off. See [Undo for a deleted transaction](#undo-for-a-deleted-transaction). |
+| `UNDO_TTL_SECONDS` | `600` | *0.9.0.* How long a deleted transaction can be undone, in **seconds**: 30 to 3600, or `0` to turn Undo off. See [Undo for a deleted transaction](#undo-for-a-deleted-transaction). |
 
 ## Pool, statement timeouts and the import limit
 
@@ -172,7 +172,7 @@ not through a pooler: point `DATABASE_OWNER_URL` at the database itself.
 
 ## Undo for a deleted transaction
 
-*0.9.0, not released yet.*
+*0.9.0.*
 
 | Variable | Default | Range | What it does |
 |---|---|---|---|

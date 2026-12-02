@@ -50,11 +50,6 @@ owner role.
 
 ### 0.8.0 → 0.9.0 \{#from-0-8-0}
 
-:::note[Not released yet]
-This is what the changelog says 0.9.0 will contain. It is not tagged, so
-nothing here has been through a release soak, and it can change.
-:::
-
 - **Six migrations, 036 to 041. Back up your database first**
   (`pg_dump -Fc`), and run the migrations as the owner, as for any release. Each
   has a `down`.

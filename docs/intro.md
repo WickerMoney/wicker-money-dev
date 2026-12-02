@@ -16,7 +16,7 @@ install is useful on its own. Bundled plugins ship enabled, an owner can turn
 any of them off from Settings without losing its data, and they are built
 against the same SDK a third-party plugin would use. All of them (Insights,
 Spending Trends, Upcoming, Forecast, Debt payoff, Budgets and Import CSV, and from
-0.9.0, which is not released yet, Reports) run in a sandboxed frame; today none
+0.9.0, Reports) run in a sandboxed frame; today none
 runs in the app's own page. There is no install
 flow for third-party plugins yet; an operator can add one by hand, as an
 experimental feature.

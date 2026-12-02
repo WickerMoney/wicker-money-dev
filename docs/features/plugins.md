@@ -27,10 +27,10 @@ The bundled plugins are:
 |---|---|---|
 | Budgets | `wickermoney.budgets` | The Budgets page, including [budget windows](./budget-windows) and [account allowances](./budget-account-allowances), and the Budget breakdown widget |
 | CSV Import | `wickermoney.import-csv` | The Import page |
-| Debt Payoff | `wickermoney.debt-payoff` | The [Debt payoff](./debt-payoff) page, from 0.9.0 (not released yet) a [page for each debt](./debt-page), and the Debt-free date dashboard widget |
+| Debt Payoff | `wickermoney.debt-payoff` | The [Debt payoff](./debt-payoff) page, from 0.9.0 a [page for each debt](./debt-page), and the Debt-free date dashboard widget |
 | Forecast | `wickermoney.forecast` | The [Forecast](./forecast) page |
 | Insights | `wickermoney.insights` | The Money in and out and Where it went dashboard widgets |
-| Reports | `wickermoney.reports` | From 0.9.0 (not released yet): the [Reports](./reports) page, including its [Share view](./reports-share) |
+| Reports | `wickermoney.reports` | From 0.9.0: the [Reports](./reports) page, including its [Share view](./reports-share) |
 | Spending Trends | `wickermoney.spending-trends` | The Spending trends dashboard widget |
 | Upcoming | `wickermoney.upcoming` | The [Until payday](./until-payday) widget |
 
@@ -70,11 +70,11 @@ Where a plugin's pages and widgets run depends on the plugin:
 
 | Plugin | Where its UI runs | Trust |
 | --- | --- | --- |
-| Insights, Spending Trends, Upcoming, Forecast, Debt payoff, Reports (from 0.9.0, not released yet), Budgets, Import CSV | A sandboxed frame | Confined to its grants (below) |
+| Insights, Spending Trends, Upcoming, Forecast, Debt payoff, Reports (from 0.9.0), Budgets, Import CSV | A sandboxed frame | Confined to its grants (below) |
 | A third-party plugin an operator has added | A sandboxed frame, always | Confined to its grants (below) |
 
 **Today no bundled plugin runs in the app's own page: all of them run in sandboxed
-frames** (seven in 0.8.0, eight with Reports in 0.9.0, which is not released yet). Which plugins may run in the page is decided by the host, never by a
+frames** (seven in 0.8.0, eight with Reports in 0.9.0). Which plugins may run in the page is decided by the host, never by a
 manifest, through a list of bundled plugin ids, and that list is empty today.
 The code that would load a listed plugin into the page has not been removed;
 nothing in the image uses it, a manifest cannot ask for it, and a plugin served
@@ -117,7 +117,7 @@ as before apart from where a message appears and how the file is sent (see
 [Monthly budgets](./monthly-budgets) and [CSV import](./csv-import)). A frame
 costs the browser an extra process and some memory, as for the other plugins.
 
-*Changed in 0.9.0, which is not released yet.* Two bundled plugins read more.
+*Changed in 0.9.0.* Two bundled plugins read more.
 Debt payoff now reads your transactions, their splits, your categories and your
 recurring items (with their occurrences), read-only, besides your accounts, so a
 debt can follow its payments (see [Balance from

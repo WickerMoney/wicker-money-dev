@@ -191,11 +191,6 @@ addMonths('2026-03-31', -1)  // '2026-02-28'
 
 ## Themes, notifications and saving a file
 
-:::note[Not released yet]
-These are in 0.9.0, which is not tagged. The plugin SDK's README is the
-reference; this page only says what exists.
-:::
-
 - **Themes (`contributes.themes`).** A manifest may declare colour themes, each
   with an `id`, a `label`, a `mode` and `tokens`. Only a fixed set of `--wm-`
   colour and length tokens is accepted, with plain values: no `url()`, `calc()`,
