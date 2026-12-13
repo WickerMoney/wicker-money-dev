@@ -48,6 +48,18 @@ owner role.
 
 ## Version notes
 
+### 0.9.0 → 0.9.1 \{#from-0-9-0}
+
+- **No migrations, no new settings and no new plugin permissions.** Take your usual
+  backup, then swap the image.
+- **One new optional API parameter.** `GET /transactions` accepts an `ids` filter
+  (it feeds the Suggested tab). Existing calls are unchanged.
+- **Dates read `MM-DD-YYYY`** in US English whatever the browser's language. If you
+  write plugins, the SDK's `formatDateIn` follows and now ignores its `locale`
+  argument.
+- **Settings is four tabs** (System settings, People, Plugins, Data). A link such as
+  `/settings#plugins` still works.
+
 ### 0.8.0 → 0.9.0 \{#from-0-8-0}
 
 - **Six migrations, 036 to 041. Back up your database first**
